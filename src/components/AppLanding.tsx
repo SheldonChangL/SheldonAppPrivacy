@@ -1,67 +1,53 @@
-import { useNavigate } from 'react-router-dom'
-import knockedOutIcon from '../assets/knocked-out/icon.png'
+import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { APPS, type App } from '../apps'
 import './AppLanding.css'
 
-const APPS = [
-  {
-    route: '/home-asset-keeper',
-    icon: '🏠',
-    name: 'Home Asset Keeper',
-    tagline: 'Home inventory & warranty tracker',
-    badges: ['100% Offline', 'No Data Collected'],
-    accent: 'hak',
-  },
-  {
-    route: '/korean-coach',
-    icon: '🇰🇷',
-    name: 'Korean Coach',
-    tagline: 'Spoken Korean learning app',
-    badges: ['Local-First', 'No Analytics'],
-    accent: 'kc',
-  },
-  {
-    route: '/knocked-out',
-    icon: <img src={knockedOutIcon} alt="" width="44" height="44" />,
-    name: 'Knocked Out of Nowhere',
-    tagline: '一言不合就X, a local Wi-Fi platform fighter',
-    badges: ['No Data Collected', 'No Ads'],
-    accent: 'ko',
-  },
-]
+const PER_ROW = 6
+
+/** Splits the apps into rows of similar length, so nine apps become 5 + 4, not 6 + 3. */
+function rows(apps: App[]) {
+  const size = Math.ceil(apps.length / Math.ceil(apps.length / PER_ROW))
+  const out: App[][] = []
+  for (let i = 0; i < apps.length; i += size) out.push(apps.slice(i, i + size))
+  return out
+}
 
 export default function AppLanding() {
-  const navigate = useNavigate()
+  useEffect(() => {
+    const title = document.title
+    document.title = 'Privacy policies by Sheldon Chang'
+    return () => { document.title = title }
+  }, [])
+
   return (
     <div className="landing">
-      <header className="landing__hero">
-        <p className="landing__dev">Sheldon Chang</p>
-        <h1 className="landing__title">Privacy Policies</h1>
-        <p className="landing__subtitle">Select an app to view its privacy policy.</p>
+      <header className="landing__head">
+        <h1>Privacy policies</h1>
+        <p>Apps by Sheldon Chang. Choose one to read its policy.</p>
       </header>
 
-      <div className="landing__grid">
-        {APPS.map(app => (
-          <button
-            key={app.route}
-            className={`landing__card landing__card--${app.accent}`}
-            onClick={() => navigate(app.route)}
-          >
-            <span className="landing__card-icon">{app.icon}</span>
-            <h2 className="landing__card-name">{app.name}</h2>
-            <p className="landing__card-tagline">{app.tagline}</p>
-            <div className="landing__card-badges">
-              {app.badges.map(b => (
-                <span key={b} className="landing__badge">{b}</span>
-              ))}
-            </div>
-            <span className="landing__card-cta">View Privacy Policy →</span>
-          </button>
+      <main className="landing__apps">
+        {rows(APPS).map(row => (
+          <div className="strips" key={row[0].route}>
+            {row.map(app => (
+              <Link key={app.route} to={app.route} className={`strip strip--${app.look}`}>
+                <div className="strip__art">{app.art}</div>
+                <div className="strip__text">
+                  <h2>{app.name}</h2>
+                  <div className="strip__more">
+                    <div>
+                      <p>{app.tagline}</p>
+                      <p>{app.privacy}</p>
+                      <span>Read the policy</span>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
         ))}
-      </div>
-
-      <footer className="landing__footer">
-        <p>© {new Date().getFullYear()} Sheldon Chang · All apps store data locally on your device.</p>
-      </footer>
+      </main>
     </div>
   )
 }
