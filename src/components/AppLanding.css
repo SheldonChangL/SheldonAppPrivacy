@@ -77,9 +77,19 @@
   border-top: 4px solid #E63946;
 }
 
+/* Knocked Out of Nowhere accent — icon blue top border */
+.landing__card--ko {
+  border-top: 4px solid #114DA3;
+}
+
 .landing__card-icon {
   font-size: 2.4rem;
   margin-bottom: 4px;
+}
+
+.landing__card-icon img {
+  display: block;
+  border-radius: 10px;
 }
 
 .landing__card-name {
@@ -121,6 +131,11 @@
   color: #7A0010;
 }
 
+.landing__card--ko .landing__badge {
+  background: #E3EDFB;
+  color: #163374;
+}
+
 .landing__card-cta {
   font-size: 0.85rem;
   font-weight: 600;
@@ -129,6 +144,7 @@
 
 .landing__card--hak .landing__card-cta { color: #00796B; }
 .landing__card--kc  .landing__card-cta { color: #E63946; }
+.landing__card--ko  .landing__card-cta { color: #114DA3; }
 
 /* ── Footer ─────────────────────────────────────────────────────────────────── */
 .landing__footer {

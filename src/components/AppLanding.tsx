@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import knockedOutIcon from '../assets/knocked-out/icon.png'
 import './AppLanding.css'
 
 const APPS = [
@@ -17,6 +18,14 @@ const APPS = [
     tagline: 'Spoken Korean learning app',
     badges: ['Local-First', 'No Analytics'],
     accent: 'kc',
+  },
+  {
+    route: '/knocked-out',
+    icon: <img src={knockedOutIcon} alt="" width="44" height="44" />,
+    name: 'Knocked Out of Nowhere',
+    tagline: '一言不合就X, a local Wi-Fi platform fighter',
+    badges: ['No Data Collected', 'No Ads'],
+    accent: 'ko',
   },
 ]
 

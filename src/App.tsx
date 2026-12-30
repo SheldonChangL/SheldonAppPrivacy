@@ -1,6 +1,7 @@
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import PrivacyPolicy from './components/PrivacyPolicy'
 import KoreanCoachPrivacyPolicy from './components/KoreanCoachPrivacyPolicy'
+import KnockedOutPrivacyPolicy from './components/KnockedOutPrivacyPolicy'
 import AppLanding from './components/AppLanding'
 
 export default function App() {
@@ -10,6 +11,7 @@ export default function App() {
         <Route path="/" element={<AppLanding />} />
         <Route path="/home-asset-keeper" element={<PrivacyPolicy />} />
         <Route path="/korean-coach" element={<KoreanCoachPrivacyPolicy />} />
+        <Route path="/knocked-out" element={<KnockedOutPrivacyPolicy />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </HashRouter>

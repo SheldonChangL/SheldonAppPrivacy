@@ -1,0 +1,168 @@
+/* Knocked Out of Nowhere — built from the game's own home screen art */
+@font-face {
+  font-family: 'KO Noto Sans TC';
+  src: url('../assets/knocked-out/noto-sans-tc-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+.ko-page {
+  --ko-night: #0B1A47;
+  --ko-gold: #FFC64F;
+  --ko-paper: #FFF6E0;
+  --ko-mist: #B9CBF2;
+  --ko-cyan: #7DE9FB;
+  --ko-display: 'KO Noto Sans TC', 'Noto Sans TC', 'PingFang TC', sans-serif;
+  min-height: 100vh;
+  padding-bottom: 64px;
+  overflow-x: clip;
+  background: var(--ko-night);
+  color: var(--ko-paper);
+}
+
+/* ── Night harbour ── */
+.ko-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--ko-night) url('../assets/knocked-out/harbor.webp') 50% 0 / cover;
+}
+.ko-hero::before { /* same night tint the game lays over the harbour */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(8 16 40 / .5), rgb(8 16 40 / .1) 40%, rgb(8 16 40 / .5));
+}
+
+.ko-bar {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  font-family: var(--ko-display);
+  font-weight: 700;
+}
+.ko-back {
+  padding: 10px 0;
+  color: var(--ko-paper);
+  text-shadow: 0 1px 4px #081028;
+}
+
+.ko-lang { display: flex; gap: 8px; }
+.ko-lang button {
+  min-width: 112px;
+  height: 52px;
+  padding: 0 4px;
+  border: 14px solid transparent;
+  border-image: url('../assets/knocked-out/plate.webp') 42 fill / 16px stretch;
+  background: none;
+  color: var(--ko-paper);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.ko-lang button[aria-pressed='true'] {
+  border-image-source: url('../assets/knocked-out/plate-gold.webp');
+  color: #4A2300;
+}
+
+.ko-logo {
+  width: min(560px, 82vw);
+  height: auto;
+  margin-top: 4px;
+}
+.ko-cast {
+  display: block;
+  width: min(860px, 96vw);
+  height: auto;
+  margin-top: -8px;
+  margin-bottom: -10px;
+  z-index: 1;
+}
+.ko-deck {
+  align-self: stretch;
+  height: 53px;
+  background: url('../assets/knocked-out/deck.webp') 50% 0 / auto 100%;
+}
+
+/* ── Brass-framed notice ── */
+.ko-panel {
+  position: relative;
+  isolation: isolate;
+  width: min(980px, calc(100% - 16px));
+  margin: 40px auto 0;
+  padding: 72px 80px 44px;
+}
+.ko-panel::before,
+.ko-panel::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+}
+.ko-panel::before { /* stays inside the frame's notched corners */
+  inset: 16px;
+  background: linear-gradient(#22408F, #142A66);
+}
+.ko-panel::after {
+  inset: 0;
+  border: 110px solid transparent;
+  border-image: url('../assets/knocked-out/frame.webp') 220 / 110px stretch;
+}
+
+.ko-head { margin-bottom: 44px; text-align: center; }
+.ko-head h1,
+.ko-panel h2 {
+  font-family: var(--ko-display);
+  font-weight: 700;
+  color: var(--ko-gold);
+}
+.ko-head h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.2; }
+.ko-head p {
+  margin-top: 8px;
+  font-family: var(--ko-display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 3vw, 1.45rem);
+  line-height: 1.45;
+}
+
+.ko-panel section {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  column-gap: 32px;
+  margin-bottom: 32px;
+}
+.ko-panel h2 { font-size: 1.15rem; line-height: 1.5; }
+.ko-panel section p,
+.ko-panel li { font-size: 1.05rem; line-height: 1.75; }
+.ko-panel section p + p,
+.ko-panel ul + p { margin-top: 10px; }
+.ko-panel ul { padding-left: 1.2em; }
+.ko-panel p + ul { margin-top: 6px; }
+.ko-panel li::marker { color: var(--ko-gold); }
+.ko-panel a { color: var(--ko-cyan); text-decoration: underline; overflow-wrap: anywhere; }
+.ko-head .ko-date { font-family: inherit; font-weight: 400; font-size: 0.95rem; color: var(--ko-mist); }
+.ko-panel .ko-meta { color: var(--ko-mist); font-size: 0.95rem; }
+
+.ko-page :focus-visible { outline-color: var(--ko-cyan); }
+
+@media (max-width: 700px) {
+  .ko-bar { padding: 10px 14px; }
+  .ko-lang { gap: 2px; }
+  .ko-lang button { min-width: 104px; }
+  .ko-logo { margin-top: 10px; }
+  .ko-cast { width: 100vw; margin-top: 6px; margin-bottom: -7px; }
+  .ko-deck { height: 38px; }
+  .ko-panel {
+    margin-top: 20px;
+    padding: 44px 32px 22px;
+  }
+  .ko-panel::before { inset: 11px; }
+  .ko-panel::after { border-width: 76px; border-image-width: 76px; }
+  .ko-head { margin-bottom: 30px; }
+  .ko-panel section { grid-template-columns: 1fr; row-gap: 4px; margin-bottom: 26px; }
+}
