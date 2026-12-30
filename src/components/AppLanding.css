@@ -100,6 +100,10 @@
 }
 .strip--hak .strip__art img { left: 50%; bottom: 0; width: min(340px, 88%); transform: translateX(-50%); }
 
+/* SceneRuler: the camera from its icon */
+.strip--sr { --art: #0E131D; --base: #2A251E; }
+.strip--sr .strip__art img { left: 50%; top: 50%; width: min(300px, 74%); transform: translate(-50%, -50%); }
+
 /* Touch screens have nothing to hover, so every strip shows its text. */
 @media (hover: none), (max-width: 760px) {
   .strip.strip { flex-grow: 1; }
@@ -119,6 +123,7 @@
   .strip--ko .strip__text::before { height: 32px; }
   .strip--kc .strip__art img { width: 130px; }
   .strip--hak .strip__art img { width: 160px; }
+  .strip--sr .strip__art img { width: 130px; }
   .strip__text h2 { font-size: 1.35rem; }
 }
 

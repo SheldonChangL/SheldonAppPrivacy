@@ -1,0 +1,28 @@
+/* SceneRuler: the app's own charcoal, warm paper and gold */
+.sr-page { min-height: 100vh; padding: 0 24px 72px; background: #171410; color: #F5EFE3; line-height: 1.75; }
+.sr-page a { color: #E8BD72; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.sr-page :focus-visible { outline: 3px solid #4DC4FF; outline-offset: 3px; }
+
+.sr-bar, .sr-head, .sr-body { width: min(820px, 100%); margin: 0 auto; }
+.sr-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+.sr-bar > a { padding: 10px 0; }
+.sr-lang { display: flex; gap: 8px; }
+.sr-lang button { min-height: 44px; padding: 0 16px; border: 1px solid #6F6759; border-radius: 22px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.sr-lang button[aria-pressed='true'] { border-color: #E8BD72; background: #E8BD72; color: #171410; font-weight: 700; }
+
+.sr-head { padding: 40px 0 36px; }
+.sr-head img { display: block; width: 96px; }
+.sr-name { margin-top: 20px; color: #C9C0AE; font-weight: 700; }
+.sr-head h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.2; }
+.sr-lead { margin-top: 12px; font-size: clamp(1.1rem, 3vw, 1.35rem); }
+.sr-date { margin-top: 8px; color: #C9C0AE; }
+
+.sr-body section { display: grid; grid-template-columns: 220px 1fr; gap: 8px 32px; padding: 26px 0; border-top: 1px solid rgb(245 239 227 / .16); }
+.sr-body h2 { font-size: 1.15rem; line-height: 1.5; color: #E8BD72; }
+.sr-body p + p, .sr-body p + ul, .sr-body ul + p { margin-top: 10px; }
+.sr-body ul { padding-left: 1.2em; }
+
+@media (max-width: 680px) {
+  .sr-page { padding: 0 18px 56px; }
+  .sr-body section { grid-template-columns: 1fr; }
+}
